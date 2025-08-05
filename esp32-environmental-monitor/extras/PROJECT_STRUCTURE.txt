@@ -1,0 +1,33 @@
+Smart_Environmental_Monitor_Project/
+├── README.md                              # Project overview and quick start
+├── esp32_environmental_monitor.ino        # Main Arduino code for ESP32
+├── libraries.txt                          # Wokwi libraries dependencies
+├── esp32_environmental_monitoring_connections.csv  # Pin wiring guide
+├── mqtt_topics.csv                        # MQTT topic structure
+├── required_libraries.csv                 # Arduino libraries needed
+├── node_red_setup_guide.md               # Node-RED dashboard setup
+├── dashboard_config.json                  # Dashboard widget configuration
+├── mqtt_testing_commands.txt              # MQTT testing commands
+├── Smart_Environmental_Monitor_Guide.md   # Complete project documentation
+├── Quick_Start_Checklist.md              # Step-by-step checklist
+└── index.html                            # Web dashboard interface
+
+## Quick Start:
+1. Open README.md for overview
+2. Use esp32_environmental_monitor.ino in Wokwi simulator
+3. Follow Quick_Start_Checklist.md for step-by-step setup
+4. Open index.html for instant web dashboard
+5. Use node_red_setup_guide.md for full dashboard features
+
+## For Wokwi:
+- Create new ESP32 project
+- Add DHT22 and MQ135 sensors  
+- Wire according to connections.csv
+- Copy Arduino code and libraries.txt
+- Start simulation and monitor serial output
+
+## For Node-RED:
+- Install Node-RED and dashboard package
+- Follow node_red_setup_guide.md
+- Import dashboard_config.json
+- Deploy and access at http://ip:1880/ui

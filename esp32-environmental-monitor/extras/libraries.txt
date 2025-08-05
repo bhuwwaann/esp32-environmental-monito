@@ -1,0 +1,6 @@
+# Libraries for ESP32 Environmental Monitor
+# Add this libraries.txt file to your Wokwi project
+
+PubSubClient
+DHT sensor library
+ArduinoJson

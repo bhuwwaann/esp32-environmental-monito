@@ -1,0 +1,6 @@
+Library,Purpose
+WiFi.h,ESP32 WiFi connectivity
+PubSubClient.h,MQTT client functionality
+DHT.h,DHT22 sensor reading
+ArduinoJson.h,JSON data formatting
+Wire.h,I2C communication (if needed)

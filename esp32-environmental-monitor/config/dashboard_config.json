@@ -1,0 +1,60 @@
+{
+  "Dashboard Layout": {
+    "Tab": "Environmental Monitor",
+    "Groups": [
+      {
+        "name": "Live Readings",
+        "widgets": [
+          {
+            "type": "gauge",
+            "title": "Temperature",
+            "unit": "\u00b0C",
+            "range": "0-50"
+          },
+          {
+            "type": "gauge",
+            "title": "Humidity",
+            "unit": "%",
+            "range": "0-100"
+          },
+          {
+            "type": "gauge",
+            "title": "Air Quality",
+            "unit": "PPM",
+            "range": "0-1000"
+          }
+        ]
+      },
+      {
+        "name": "Historical Data",
+        "widgets": [
+          {
+            "type": "chart",
+            "title": "Sensor Trends",
+            "period": "1 hour"
+          },
+          {
+            "type": "table",
+            "title": "Latest Readings",
+            "rows": "5"
+          }
+        ]
+      },
+      {
+        "name": "System Status",
+        "widgets": [
+          {
+            "type": "led",
+            "title": "Connection Status",
+            "colors": "green/red"
+          },
+          {
+            "type": "text",
+            "title": "Last Update",
+            "format": "timestamp"
+          }
+        ]
+      }
+    ]
+  }
+}

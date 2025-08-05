@@ -1,0 +1,8 @@
+Component,Pin,ESP32 Pin,Description
+DHT22,VCC,3.3V,Power supply
+DHT22,GND,GND,Ground
+DHT22,DATA,GPIO4,Data pin with 10kΩ pull-up resistor
+MQ135,VCC,5V,Power supply (5V recommended)
+MQ135,GND,GND,Ground
+MQ135,A0 (Analog),GPIO36 (A0),Analog output with 10kΩ load resistor
+MQ135,D0 (Digital),GPIO2,Digital output (optional)

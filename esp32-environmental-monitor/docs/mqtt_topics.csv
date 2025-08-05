@@ -1,0 +1,6 @@
+Topic,Data Type,Unit,Description
+sensors/temperature,Float,°C,Temperature readings from DHT22
+sensors/humidity,Float,%,Humidity readings from DHT22
+sensors/air_quality,Integer,PPM,Air quality readings from MQ135
+sensors/status,String,-,System status and health
+sensors/all,JSON,-,Combined sensor data in JSON format

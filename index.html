@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Environmental Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .timestamp {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .sensor-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .sensor-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .sensor-label {
+            font-size: 1.1em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .sensor-unit {
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+
+        .status-good { color: #4CAF50; }
+        .status-warning { color: #FF9800; }
+        .status-danger { color: #F44336; }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .online { background-color: #4CAF50; }
+        .offline { background-color: #F44336; }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .sensor-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌡️ Smart Environmental Monitor</h1>
+            <div class="timestamp" id="currentTime"></div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Live Sensor Readings -->
+            <div class="card">
+                <h2>Live Sensor Readings</h2>
+                <div class="sensor-grid">
+                    <div class="sensor-item">
+                        <div class="sensor-label">Temperature</div>
+                        <div class="sensor-value status-good" id="temperature">23.5</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-label">Humidity</div>
+                        <div class="sensor-value status-good" id="humidity">65.2</div>
+                        <div class="sensor-unit">%</div>
+                    </div>
+                    <div class="sensor-item">
+                        <div class="sensor-label">Air Quality</div>
+                        <div class="sensor-value status-warning" id="airQuality">150</div>
+                        <div class="sensor-unit">PPM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Data Chart -->
+            <div class="card">
+                <h2>Historical Data</h2>
+                <div class="chart-container">
+                    <canvas id="sensorChart"></canvas>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="card">
+                <h2>System Status</h2>
+                <div style="margin-bottom: 15px;">
+                    <span class="status-indicator online"></span>
+                    <span>ESP32 Connected</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <span class="status-indicator online"></span>
+                    <span>MQTT Broker Online</span>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Device ID:</strong> ESP32_EnvMonitor
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Last Update:</strong> <span id="lastUpdate">Just now</span>
+                </div>
+                <div>
+                    <strong>WiFi Signal:</strong> <span id="wifiSignal">-45 dBm</span>
+                </div>
+            </div>
+
+            <!-- Data Statistics -->
+            <div class="card">
+                <h2>Today's Statistics</h2>
+                <div style="margin-bottom: 15px;">
+                    <strong>Temperature:</strong> Min 18.5°C | Max 28.3°C
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Humidity:</strong> Min 45.2% | Max 78.9%
+                </div>
+                <div>
+                    <strong>Air Quality:</strong> Min 95 PPM | Max 285 PPM
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize chart
+        const ctx = document.getElementById('sensorChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Temperature (°C)',
+                    data: [],
+                    borderColor: '#FF6B6B',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Humidity (%)',
+                    data: [],
+                    borderColor: '#4ECDC4',
+                    backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                    tension: 0.4
+                }, {
+                    label: 'Air Quality (PPM)',
+                    data: [],
+                    borderColor: '#45B7D1',
+                    backgroundColor: 'rgba(69, 183, 209, 0.1)',
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Sensor Trends (Last 2 Hours)',
+                        color: '#ffffff'
+                    },
+                    legend: {
+                        labels: {
+                            color: '#ffffff'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#ffffff' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        ticks: { color: '#ffffff' },
+                        grid: { color: 'rgba(255, 255, 255, 0.2)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        ticks: { color: '#ffffff' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // Simulate real-time data updates
+        function updateSensorData() {
+            const temp = (Math.random() * 15 + 18).toFixed(1);
+            const humidity = (Math.random() * 40 + 40).toFixed(1);
+            const airQuality = Math.floor(Math.random() * 300 + 100);
+
+            document.getElementById('temperature').textContent = temp;
+            document.getElementById('humidity').textContent = humidity;
+            document.getElementById('airQuality').textContent = airQuality;
+
+            // Update color classes based on values
+            const tempElement = document.getElementById('temperature');
+            tempElement.className = temp < 20 ? 'sensor-value status-good' : 
+                                   temp < 30 ? 'sensor-value status-warning' : 'sensor-value status-danger';
+
+            const humidityElement = document.getElementById('humidity');
+            humidityElement.className = humidity < 40 ? 'sensor-value status-danger' :
+                                       humidity < 70 ? 'sensor-value status-good' : 'sensor-value status-warning';
+
+            const airQualityElement = document.getElementById('airQuality');
+            airQualityElement.className = airQuality < 100 ? 'sensor-value status-good' :
+                                         airQuality < 300 ? 'sensor-value status-warning' : 'sensor-value status-danger';
+
+            // Update chart
+            const now = new Date().toLocaleTimeString();
+            chart.data.labels.push(now);
+            chart.data.datasets[0].data.push(parseFloat(temp));
+            chart.data.datasets[1].data.push(parseFloat(humidity));
+            chart.data.datasets[2].data.push(airQuality);
+
+            // Keep only last 20 data points
+            if (chart.data.labels.length > 20) {
+                chart.data.labels.shift();
+                chart.data.datasets.forEach(dataset => dataset.data.shift());
+            }
+
+            chart.update('none');
+
+            // Update last update time
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+        }
+
+        // Update timestamp
+        function updateTimestamp() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleString();
+        }
+
+        // Initialize and start updates
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+        setInterval(updateSensorData, 5000);
+        updateSensorData(); // Initial update
+    </script>
+</body>
+</html>

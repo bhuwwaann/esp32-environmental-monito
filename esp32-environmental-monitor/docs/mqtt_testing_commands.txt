@@ -1,0 +1,26 @@
+# MQTT Testing Commands
+
+## Using mosquitto_pub (command line)
+# Install: sudo apt install mosquitto-clients
+
+# Test temperature
+mosquitto_pub -h mqtt-dashboard.com -t "sensors/temperature" -m "23.5"
+
+# Test humidity  
+mosquitto_pub -h mqtt-dashboard.com -t "sensors/humidity" -m "65.2"
+
+# Test air quality
+mosquitto_pub -h mqtt-dashboard.com -t "sensors/air_quality" -m "150"
+
+# Test JSON data
+mosquitto_pub -h mqtt-dashboard.com -t "sensors/all" -m '{"temperature":23.5,"humidity":65.2,"air_quality_ppm":150}'
+
+## Using MQTT Explorer (GUI tool)
+# Download from: http://mqtt-explorer.com/
+# Connect to: mqtt-dashboard.com:1883
+# Subscribe to: sensors/#
+
+## Using Node-RED MQTT nodes for testing
+# Create inject nodes with test data
+# Connect to MQTT out nodes
+# Monitor with debug nodes
